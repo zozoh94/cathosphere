@@ -1,0 +1,6 @@
+[submodule "api"]
+	path = api
+	url = ssh://git@gitlab.zozoh.fr:2222/enzo/cathosphere-api.git
+[submodule "app"]
+	path = app
+	url = ssh://git@gitlab.zozoh.fr:2222/enzo/cathosphere-app.git
