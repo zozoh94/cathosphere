@@ -1,0 +1,208 @@
+version: '3'
+
+
+services:
+
+  postgres:
+    image: postgis/postgis:14-master
+    user: "${UID}:${GID}"
+    environment:
+      POSTGRES_USER: "cathosphere"
+      POSTGRES_PASSWORD: "cathosphere"
+    volumes:
+      - "./data:/var/lib/postgresql/data"
+
+  redis:
+    image: redis:6
+    user: "${UID}:${GID}"
+    volumes:
+      - "./data-redis:/data"
+
+  rabbitmq:
+    image: rabbitmq:3
+    user: "${UID}:${GID}"
+    environment:
+      RABBITMQ_DEFAULT_USER: "cathosphere"
+      RABBITMQ_DEFAULT_PASS: "cathosphere"
+    volumes:
+      - "./data-rabbitmq:/var/lib/rabbitmq"
+
+  init:
+    image: registry.zozoh.fr/cathosphere_init:latest
+    build:
+      context: api/
+      dockerfile: Dockerfile-init
+    user: "${UID}:${GID}"
+    environment:
+      ENV: "${ENV:-DEV}"
+      DOMAIN: "${DOMAIN:-cathosphere.co}"
+      EMAIL_URL: "${EMAIL_URL:-consolemail://}"
+      DATABASE_URL: "postgis://cathosphere:cathosphere@postgres/cathosphere"
+      CACHE_URL: 'redis://redis:6379/1?client_class=django_redis.client.DefaultClient&serializer=django_redis.serializers.msgpack.MSGPackSerializer&compressor=django_redis.compressors.zlib.ZlibCompressor'
+      REDIS_CHANNEL_URL: 'redis://redis:6379/'
+      BROKER_URL: "amqp://cathosphere:cathosphere@rabbitmq:5672//"
+      ES_URL: "es:9200"
+      AWS_ACCESS_KEY_ID: "${MINIO_ROOT_USER:-minio}"
+      AWS_SECRET_ACCESS_KEY: "${MINIO_ROOT_PASSWORD:-minio-root-password}"
+      AWS_S3_ENDPOINT_URL: "http://minio.${DOMAIN:-cathosphere.co}:9000"
+      AWS_S3_ADRESSING_STYLE: "${AWS_S3_ADRESSING_STYLE:-path}"
+      AWS_S3_SIGNATURE_VERSION: "${AWS_S3_SIGNATURE_VERSION:-s3}"
+      MAPQUEST_API_KEY: "${MAPQUEST_API_KEY:-mapquestapikey}"
+      GOOGLE_API_KEY: "${GOOGLE_API_KEY:-googleapikey}"
+      GOOGLE_OAUTH2_KEY: "${GOOGLE_OAUTH2_KEY:-googleoauth2key}"
+      GOOGLE_OAUTH2_SECRET: "${GOOGLE_OAUTH2_SECRET:-googleoauth2secret}"
+      FACEBOOK_OAUTH2_KEY: "${FACEBOOK_OAUTH2_KEY:-facebookoauth2key}"
+      FACEBOOK_OAUTH2_SECRET: "${FACEBOOK_OAUTH2_SECRET:-facebookoauth2secret}"
+      FCM_API_KEY: "${FCM_API_KEY:-fcmapikey}"
+    links:
+      - postgres
+      - rabbitmq
+      - redis
+      - es
+    volumes:
+      - "./api/code:/code"
+
+  api:
+    image: registry.zozoh.fr/cathosphere_api:latest
+    build: api/
+    user: "${UID}:${GID}"
+    environment:
+      ENV: "${ENV:-DEV}"
+      DOMAIN: "${DOMAIN:-cathosphere.co}"
+      EMAIL_URL: "${EMAIL_URL:-consolemail://}"
+      DATABASE_URL: "postgis://cathosphere:cathosphere@postgres/cathosphere"
+      CACHE_URL: 'redis://redis:6379/1?client_class=django_redis.client.DefaultClient&serializer=django_redis.serializers.msgpack.MSGPackSerializer&compressor=django_redis.compressors.zlib.ZlibCompressor'
+      REDIS_CHANNEL_URL: 'redis://redis:6379/'
+      BROKER_URL: "amqp://cathosphere:cathosphere@rabbitmq:5672//"
+      ES_URL: "es:9200"
+      AWS_ACCESS_KEY_ID: "${MINIO_ROOT_USER:-minio}"
+      AWS_SECRET_ACCESS_KEY: "${MINIO_ROOT_PASSWORD:-minio-root-password}"
+      AWS_S3_ENDPOINT_URL: "http://minio.${DOMAIN:-cathosphere.co}:9000"
+      AWS_S3_ADRESSING_STYLE: "${AWS_S3_ADRESSING_STYLE:-path}"
+      AWS_S3_SIGNATURE_VERSION: "${AWS_S3_SIGNATURE_VERSION:-s3}"
+      MAPQUEST_API_KEY: "${MAPQUEST_API_KEY:-mapquestapikey}"
+      GOOGLE_API_KEY: "${GOOGLE_API_KEY:-googleapikey}"
+      GOOGLE_OAUTH2_KEY: "${GOOGLE_OAUTH2_KEY:-googleoauth2key}"
+      GOOGLE_OAUTH2_SECRET: "${GOOGLE_OAUTH2_SECRET:-googleoauth2secret}"
+      FACEBOOK_OAUTH2_KEY: "${FACEBOOK_OAUTH2_KEY:-facebookoauth2key}"
+      FACEBOOK_OAUTH2_SECRET: "${FACEBOOK_OAUTH2_SECRET:-facebookoauth2secret}"
+      FCM_API_KEY: "${FCM_API_KEY:-fcmapikey}"
+    links:
+      - init
+    ports:
+      - "${API_EXPOSE_PORT:-9990}:8000"
+    volumes:
+      - "./api/code:/code"
+
+  batch:
+    image: registry.zozoh.fr/cathosphere_batch:latest
+    build:
+      context: api/
+      dockerfile: Dockerfile-batch
+    user: "${UID}:${GID}"
+    environment:
+      ENV: "${ENV:-DEV}"
+      DOMAIN: "${DOMAIN:-cathosphere.co}"
+      EMAIL_URL: "${EMAIL_URL:-consolemail://}"
+      DATABASE_URL: "postgis://cathosphere:cathosphere@postgres/cathosphere"
+      CACHE_URL: 'redis://redis:6379/1?client_class=django_redis.client.DefaultClient&serializer=django_redis.serializers.msgpack.MSGPackSerializer&compressor=django_redis.compressors.zlib.ZlibCompressor'
+      REDIS_CHANNEL_URL: 'redis://redis:6379/'
+      BROKER_URL: "amqp://cathosphere:cathosphere@rabbitmq:5672//"
+      ES_URL: "es:9200"
+      AWS_ACCESS_KEY_ID: "${MINIO_ROOT_USER:-minio}"
+      AWS_SECRET_ACCESS_KEY: "${MINIO_ROOT_PASSWORD:-minio-root-password}"
+      AWS_S3_ENDPOINT_URL: "http://minio.${DOMAIN:-cathosphere.co}:9000"
+      AWS_S3_ADRESSING_STYLE: "${AWS_S3_ADRESSING_STYLE:-path}"
+      AWS_S3_SIGNATURE_VERSION: "${AWS_S3_SIGNATURE_VERSION:-s3}"
+      MAPQUEST_API_KEY: "${MAPQUEST_API_KEY:-mapquestapikey}"
+      GOOGLE_API_KEY: "${GOOGLE_API_KEY:-googleapikey}"
+      GOOGLE_OAUTH2_KEY: "${GOOGLE_OAUTH2_KEY:-googleoauth2key}"
+      GOOGLE_OAUTH2_SECRET: "${GOOGLE_OAUTH2_SECRET:-googleoauth2secret}"
+      FACEBOOK_OAUTH2_KEY: "${FACEBOOK_OAUTH2_KEY:-facebookoauth2key}"
+      FACEBOOK_OAUTH2_SECRET: "${FACEBOOK_OAUTH2_SECRET:-facebookoauth2secret}"
+      FCM_API_KEY: "${FCM_API_KEY:-fcmapikey}"
+    links:
+      - init
+    volumes:
+      - "./api/code:/code"
+
+  ws:
+    image: registry.zozoh.fr/cathosphere_ws:latest
+    build:
+      context: api/
+      dockerfile: Dockerfile-ws
+    user: "${UID}:${GID}"
+    environment:
+      ENV: "PROD"
+      DOMAIN: "${DOMAIN:-cathosphere.co}"
+      EMAIL_URL: "${EMAIL_URL:-consolemail://}"
+      DATABASE_URL: "postgis://cathosphere:cathosphere@postgres/cathosphere"
+      CACHE_URL: 'redis://redis:6379/1?client_class=django_redis.client.DefaultClient&serializer=django_redis.serializers.msgpack.MSGPackSerializer&compressor=django_redis.compressors.zlib.ZlibCompressor'
+      REDIS_CHANNEL_URL: 'redis://redis:6379/'
+      BROKER_URL: "amqp://cathosphere:cathosphere@rabbitmq:5672//"
+      ES_URL: "es:9200"
+      AWS_ACCESS_KEY_ID: "${MINIO_ROOT_USER:-minio}"
+      AWS_SECRET_ACCESS_KEY: "${MINIO_ROOT_PASSWORD:-minio-root-password}"
+      AWS_S3_ENDPOINT_URL: "http://minio.${DOMAIN:-cathosphere.co}:9000"
+      AWS_S3_ADRESSING_STYLE: "${AWS_S3_ADRESSING_STYLE:-path}"
+      AWS_S3_SIGNATURE_VERSION: "${AWS_S3_SIGNATURE_VERSION:-s3}"
+      MAPQUEST_API_KEY: "${MAPQUEST_API_KEY:-mapquestapikey}"
+      GOOGLE_API_KEY: "${GOOGLE_API_KEY:-googleapikey}"
+      GOOGLE_OAUTH2_KEY: "${GOOGLE_OAUTH2_KEY:-googleoauth2key}"
+      GOOGLE_OAUTH2_SECRET: "${GOOGLE_OAUTH2_SECRET:-googleoauth2secret}"
+      FACEBOOK_OAUTH2_KEY: "${FACEBOOK_OAUTH2_KEY:-facebookoauth2key}"
+      FACEBOOK_OAUTH2_SECRET: "${FACEBOOK_OAUTH2_SECRET:-facebookoauth2secret}"
+      FCM_API_KEY: "${FCM_API_KEY:-fcmapikey}"
+    links:
+      - init
+    ports:
+      - "${API_EXPOSE_PORT:-9991}:8000"
+    volumes:
+      - "./api/code:/code"
+
+  es:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.15.1
+    user: "${UID}:${GID}"
+    environment:
+      - discovery.type=single-node
+      - "ES_JAVA_OPTS=-Xms256m -Xmx256m"
+    volumes:
+      - "./data-es:/usr/share/elasticsearch/data"
+    ports:
+      - "${ES_EXPOSE_PORT:-9201}:9200"
+
+  minio:
+    image: minio/minio:latest
+    hostname: "minio.${DOMAIN:-cathosphere.co}"
+    user: "${UID}:${GID}"
+    command: server --console-address :9001 /data
+    environment:
+      MINIO_ROOT_USER: "${MINIO_ROOT_USER:-minio}"
+      MINIO_ROOT_PASSWORD: "${MINIO_ROOT_PASSWORD:-minio-root-password}"
+      MINIO_BROWSER_REDIRECT_URL: "${MINIO_BROWSER_REDIRECT_URL:-http://localhost:9000}"
+    ports:
+      - "${MINIO_EXPOSE_PORT:-9000}:9000"
+      - "${MINIO_EXPOSE_PORT:-9001}:9001"
+    volumes:
+      - "./data-minio:/data"
+
+  createbuckets:
+    image: minio/mc
+    depends_on:
+      - minio
+    environment:
+      MINIO_ROOT_USER: "${MINIO_ROOT_USER:-minio}"
+      MINIO_ROOT_PASSWORD: "${MINIO_ROOT_PASSWORD:-minio-root-password}"
+    entrypoint: >
+      /bin/sh -c "
+      sleep 10;
+      /usr/bin/mc config host add myminio http://minio:9000 $${MINIO_ROOT_USER} $${MINIO_ROOT_PASSWORD};
+      /usr/bin/mc mb myminio/cathosphere-uploads;
+      /usr/bin/mc policy set download myminio/cathosphere-uploads;
+      exit 0;
+      "
+
+  mjml:
+    image: liminspace/mjml-tcpserver:latest
+    environment:
+      MJML_ARGS: "--mjml.minify=true --mjml.validationLevel=soft"
