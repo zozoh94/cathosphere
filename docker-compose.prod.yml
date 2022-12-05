@@ -53,6 +53,10 @@ services:
       FACEBOOK_OAUTH2_KEY: "${FACEBOOK_OAUTH2_KEY:-facebookoauth2key}"
       FACEBOOK_OAUTH2_SECRET: "${FACEBOOK_OAUTH2_SECRET:-facebookoauth2secret}"
       FCM_API_KEY: "${FCM_API_KEY:-fcmapikey}"
+      APPLE_ID_CLIENT: "${APPLE_ID_CLIENT:-appleidclient}"
+      APPLE_ID_TEAM: "${APPLE_ID_TEAM:-appleidteam}"
+      APPLE_ID_KEY: "${APPLE_ID_KEY:-appleidkey}"
+      APPLE_ID_SECRET: "${APPLE_ID_SECRET:-appleidsecret}"
     links:
       - postgres
       - rabbitmq
@@ -84,6 +88,10 @@ services:
       FACEBOOK_OAUTH2_KEY: "${FACEBOOK_OAUTH2_KEY:-facebookoauth2key}"
       FACEBOOK_OAUTH2_SECRET: "${FACEBOOK_OAUTH2_SECRET:-facebookoauth2secret}"
       FCM_API_KEY: "${FCM_API_KEY:-fcmapikey}"
+      APPLE_ID_CLIENT: "${APPLE_ID_CLIENT:-appleidclient}"
+      APPLE_ID_TEAM: "${APPLE_ID_TEAM:-appleidteam}"
+      APPLE_ID_KEY: "${APPLE_ID_KEY:-appleidkey}"
+      APPLE_ID_SECRET: "${APPLE_ID_SECRET:-appleidsecret}"
     links:
       - init
     ports:
@@ -114,6 +122,10 @@ services:
       FACEBOOK_OAUTH2_KEY: "${FACEBOOK_OAUTH2_KEY:-facebookoauth2key}"
       FACEBOOK_OAUTH2_SECRET: "${FACEBOOK_OAUTH2_SECRET:-facebookoauth2secret}"
       FCM_API_KEY: "${FCM_API_KEY:-fcmapikey}"
+      APPLE_ID_CLIENT: "${APPLE_ID_CLIENT:-appleidclient}"
+      APPLE_ID_TEAM: "${APPLE_ID_TEAM:-appleidteam}"
+      APPLE_ID_KEY: "${APPLE_ID_KEY:-appleidkey}"
+      APPLE_ID_SECRET: "${APPLE_ID_SECRET:-appleidsecret}"
     links:
       - init
     ports:
@@ -144,6 +156,10 @@ services:
       FACEBOOK_OAUTH2_KEY: "${FACEBOOK_OAUTH2_KEY:-facebookoauth2key}"
       FACEBOOK_OAUTH2_SECRET: "${FACEBOOK_OAUTH2_SECRET:-facebookoauth2secret}"
       FCM_API_KEY: "${FCM_API_KEY:-fcmapikey}"
+      APPLE_ID_CLIENT: "${APPLE_ID_CLIENT:-appleidclient}"
+      APPLE_ID_TEAM: "${APPLE_ID_TEAM:-appleidteam}"
+      APPLE_ID_KEY: "${APPLE_ID_KEY:-appleidkey}"
+      APPLE_ID_SECRET: "${APPLE_ID_SECRET:-appleidsecret}"
     links:
       - init
     ports:
@@ -175,6 +191,10 @@ services:
       FACEBOOK_OAUTH2_KEY: "${FACEBOOK_OAUTH2_KEY:-facebookoauth2key}"
       FACEBOOK_OAUTH2_SECRET: "${FACEBOOK_OAUTH2_SECRET:-facebookoauth2secret}"
       FCM_API_KEY: "${FCM_API_KEY:-fcmapikey}"
+      APPLE_ID_CLIENT: "${APPLE_ID_CLIENT:-appleidclient}"
+      APPLE_ID_TEAM: "${APPLE_ID_TEAM:-appleidteam}"
+      APPLE_ID_KEY: "${APPLE_ID_KEY:-appleidkey}"
+      APPLE_ID_SECRET: "${APPLE_ID_SECRET:-appleidsecret}"
     links:
       - init
 
@@ -203,6 +223,10 @@ services:
       FACEBOOK_OAUTH2_KEY: "${FACEBOOK_OAUTH2_KEY:-facebookoauth2key}"
       FACEBOOK_OAUTH2_SECRET: "${FACEBOOK_OAUTH2_SECRET:-facebookoauth2secret}"
       FCM_API_KEY: "${FCM_API_KEY:-fcmapikey}"
+      APPLE_ID_CLIENT: "${APPLE_ID_CLIENT:-appleidclient}"
+      APPLE_ID_TEAM: "${APPLE_ID_TEAM:-appleidteam}"
+      APPLE_ID_KEY: "${APPLE_ID_KEY:-appleidkey}"
+      APPLE_ID_SECRET: "${APPLE_ID_SECRET:-appleidsecret}"
     links:
       - init
     ports:

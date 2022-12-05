@@ -35,7 +35,7 @@ services:
     user: "${UID}:${GID}"
     environment:
       ENV: "${ENV:-DEV}"
-      DOMAIN: "${DOMAIN:-cathosphere.co}"
+      DOMAIN: "${DOMAIN:-cathosphere.local}"
       EMAIL_URL: "${EMAIL_URL:-consolemail://}"
       DATABASE_URL: "postgis://cathosphere:cathosphere@postgres/cathosphere"
       CACHE_URL: 'redis://redis:6379/1?client_class=django_redis.client.DefaultClient&serializer=django_redis.serializers.msgpack.MSGPackSerializer&compressor=django_redis.compressors.zlib.ZlibCompressor'
@@ -44,7 +44,7 @@ services:
       ES_URL: "es:9200"
       AWS_ACCESS_KEY_ID: "${MINIO_ROOT_USER:-minio}"
       AWS_SECRET_ACCESS_KEY: "${MINIO_ROOT_PASSWORD:-minio-root-password}"
-      AWS_S3_ENDPOINT_URL: "http://minio.${DOMAIN:-cathosphere.co}:9000"
+      AWS_S3_ENDPOINT_URL: "http://minio.${DOMAIN:-cathosphere.local}:9000"
       AWS_S3_ADRESSING_STYLE: "${AWS_S3_ADRESSING_STYLE:-path}"
       AWS_S3_SIGNATURE_VERSION: "${AWS_S3_SIGNATURE_VERSION:-s3}"
       MAPQUEST_API_KEY: "${MAPQUEST_API_KEY:-mapquestapikey}"
@@ -54,6 +54,10 @@ services:
       FACEBOOK_OAUTH2_KEY: "${FACEBOOK_OAUTH2_KEY:-facebookoauth2key}"
       FACEBOOK_OAUTH2_SECRET: "${FACEBOOK_OAUTH2_SECRET:-facebookoauth2secret}"
       FCM_API_KEY: "${FCM_API_KEY:-fcmapikey}"
+      APPLE_ID_CLIENT: "${APPLE_ID_CLIENT:-appleidclient}"
+      APPLE_ID_TEAM: "${APPLE_ID_TEAM:-appleidteam}"
+      APPLE_ID_KEY: "${APPLE_ID_KEY:-appleidkey}"
+      APPLE_ID_SECRET: "${APPLE_ID_SECRET:-appleidsecret}"
     links:
       - postgres
       - rabbitmq
@@ -68,7 +72,8 @@ services:
     user: "${UID}:${GID}"
     environment:
       ENV: "${ENV:-DEV}"
-      DOMAIN: "${DOMAIN:-cathosphere.co}"
+      DOMAIN: "${DOMAIN:-cathosphere.local}"
+      PORT: "${PORT:-9990}"
       EMAIL_URL: "${EMAIL_URL:-consolemail://}"
       DATABASE_URL: "postgis://cathosphere:cathosphere@postgres/cathosphere"
       CACHE_URL: 'redis://redis:6379/1?client_class=django_redis.client.DefaultClient&serializer=django_redis.serializers.msgpack.MSGPackSerializer&compressor=django_redis.compressors.zlib.ZlibCompressor'
@@ -77,7 +82,7 @@ services:
       ES_URL: "es:9200"
       AWS_ACCESS_KEY_ID: "${MINIO_ROOT_USER:-minio}"
       AWS_SECRET_ACCESS_KEY: "${MINIO_ROOT_PASSWORD:-minio-root-password}"
-      AWS_S3_ENDPOINT_URL: "http://minio.${DOMAIN:-cathosphere.co}:9000"
+      AWS_S3_ENDPOINT_URL: "http://minio.${DOMAIN:-cathosphere.local}:9000"
       AWS_S3_ADRESSING_STYLE: "${AWS_S3_ADRESSING_STYLE:-path}"
       AWS_S3_SIGNATURE_VERSION: "${AWS_S3_SIGNATURE_VERSION:-s3}"
       MAPQUEST_API_KEY: "${MAPQUEST_API_KEY:-mapquestapikey}"
@@ -87,6 +92,10 @@ services:
       FACEBOOK_OAUTH2_KEY: "${FACEBOOK_OAUTH2_KEY:-facebookoauth2key}"
       FACEBOOK_OAUTH2_SECRET: "${FACEBOOK_OAUTH2_SECRET:-facebookoauth2secret}"
       FCM_API_KEY: "${FCM_API_KEY:-fcmapikey}"
+      APPLE_ID_CLIENT: "${APPLE_ID_CLIENT:-appleidclient}"
+      APPLE_ID_TEAM: "${APPLE_ID_TEAM:-appleidteam}"
+      APPLE_ID_KEY: "${APPLE_ID_KEY:-appleidkey}"
+      APPLE_ID_SECRET: "${APPLE_ID_SECRET:-appleidsecret}"
     links:
       - init
     ports:
@@ -102,7 +111,8 @@ services:
     user: "${UID}:${GID}"
     environment:
       ENV: "${ENV:-DEV}"
-      DOMAIN: "${DOMAIN:-cathosphere.co}"
+      DOMAIN: "${DOMAIN:-cathosphere.local}"
+      PORT: "${PORT:-9990}"
       EMAIL_URL: "${EMAIL_URL:-consolemail://}"
       DATABASE_URL: "postgis://cathosphere:cathosphere@postgres/cathosphere"
       CACHE_URL: 'redis://redis:6379/1?client_class=django_redis.client.DefaultClient&serializer=django_redis.serializers.msgpack.MSGPackSerializer&compressor=django_redis.compressors.zlib.ZlibCompressor'
@@ -111,7 +121,7 @@ services:
       ES_URL: "es:9200"
       AWS_ACCESS_KEY_ID: "${MINIO_ROOT_USER:-minio}"
       AWS_SECRET_ACCESS_KEY: "${MINIO_ROOT_PASSWORD:-minio-root-password}"
-      AWS_S3_ENDPOINT_URL: "http://minio.${DOMAIN:-cathosphere.co}:9000"
+      AWS_S3_ENDPOINT_URL: "http://minio.${DOMAIN:-cathosphere.local}:9000"
       AWS_S3_ADRESSING_STYLE: "${AWS_S3_ADRESSING_STYLE:-path}"
       AWS_S3_SIGNATURE_VERSION: "${AWS_S3_SIGNATURE_VERSION:-s3}"
       MAPQUEST_API_KEY: "${MAPQUEST_API_KEY:-mapquestapikey}"
@@ -121,6 +131,10 @@ services:
       FACEBOOK_OAUTH2_KEY: "${FACEBOOK_OAUTH2_KEY:-facebookoauth2key}"
       FACEBOOK_OAUTH2_SECRET: "${FACEBOOK_OAUTH2_SECRET:-facebookoauth2secret}"
       FCM_API_KEY: "${FCM_API_KEY:-fcmapikey}"
+      APPLE_ID_CLIENT: "${APPLE_ID_CLIENT:-appleidclient}"
+      APPLE_ID_TEAM: "${APPLE_ID_TEAM:-appleidteam}"
+      APPLE_ID_KEY: "${APPLE_ID_KEY:-appleidkey}"
+      APPLE_ID_SECRET: "${APPLE_ID_SECRET:-appleidsecret}"
     links:
       - init
     volumes:
@@ -134,7 +148,8 @@ services:
     user: "${UID}:${GID}"
     environment:
       ENV: "PROD"
-      DOMAIN: "${DOMAIN:-cathosphere.co}"
+      DOMAIN: "${DOMAIN:-cathosphere.local}"
+      PORT: "${PORT:-9990}"
       EMAIL_URL: "${EMAIL_URL:-consolemail://}"
       DATABASE_URL: "postgis://cathosphere:cathosphere@postgres/cathosphere"
       CACHE_URL: 'redis://redis:6379/1?client_class=django_redis.client.DefaultClient&serializer=django_redis.serializers.msgpack.MSGPackSerializer&compressor=django_redis.compressors.zlib.ZlibCompressor'
@@ -143,7 +158,7 @@ services:
       ES_URL: "es:9200"
       AWS_ACCESS_KEY_ID: "${MINIO_ROOT_USER:-minio}"
       AWS_SECRET_ACCESS_KEY: "${MINIO_ROOT_PASSWORD:-minio-root-password}"
-      AWS_S3_ENDPOINT_URL: "http://minio.${DOMAIN:-cathosphere.co}:9000"
+      AWS_S3_ENDPOINT_URL: "http://minio.${DOMAIN:-cathosphere.local}:9000"
       AWS_S3_ADRESSING_STYLE: "${AWS_S3_ADRESSING_STYLE:-path}"
       AWS_S3_SIGNATURE_VERSION: "${AWS_S3_SIGNATURE_VERSION:-s3}"
       MAPQUEST_API_KEY: "${MAPQUEST_API_KEY:-mapquestapikey}"
@@ -153,6 +168,10 @@ services:
       FACEBOOK_OAUTH2_KEY: "${FACEBOOK_OAUTH2_KEY:-facebookoauth2key}"
       FACEBOOK_OAUTH2_SECRET: "${FACEBOOK_OAUTH2_SECRET:-facebookoauth2secret}"
       FCM_API_KEY: "${FCM_API_KEY:-fcmapikey}"
+      APPLE_ID_CLIENT: "${APPLE_ID_CLIENT:-appleidclient}"
+      APPLE_ID_TEAM: "${APPLE_ID_TEAM:-appleidteam}"
+      APPLE_ID_KEY: "${APPLE_ID_KEY:-appleidkey}"
+      APPLE_ID_SECRET: "${APPLE_ID_SECRET:-appleidsecret}"
     links:
       - init
     ports:
@@ -173,7 +192,7 @@ services:
 
   minio:
     image: minio/minio:latest
-    hostname: "minio.${DOMAIN:-cathosphere.co}"
+    hostname: "minio.${DOMAIN:-cathosphere.local}"
     user: "${UID}:${GID}"
     command: server --console-address :9001 /data
     environment:
